@@ -7,5 +7,5 @@ export default [
     route('procareer', 'routes/procareer.tsx'),
     route('sidequests', 'routes/projectgallery.tsx'),
     route('bookshelf', 'routes/postgallery.tsx'),
-    route('bookshelf/:bookId', 'routes/postdetail.tsx')
+    route('bookshelf/:bookId/:bookTitle', 'routes/postdetail.tsx')
 ] satisfies RouteConfig;

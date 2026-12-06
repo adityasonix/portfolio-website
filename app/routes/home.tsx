@@ -4,7 +4,7 @@ import Welcome from "../welcome/welcome";
 export function meta({}: Route.MetaArgs) {
   return [
     { title: "Aditya | Developer Portfolio" },
-    { name: "description", content: "A blend of technology and lifelong language learning." },
+    { name: "description", content: "A blend of technology and lifelong learning." },
   ];
 }
 

@@ -11,10 +11,10 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
     const parsedReview = bookDetail.reviewtext.split('\n')
 
     return (
-        <main className='min-h-screen relative bg-[url(/cloud-bg.jpg)] bg-cover bg-center'>
+        <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
             <div className="relative flex flex-col justify-center items-center gap-4 py-12">
                 <div className="flex flex-col gap-5">
-                    <h1 className='mx-auto text-zinc-100 text-center text-xl font-homet font-bold tracking-[-1%] sm:text-4xl'>{bookDetail.titleen}</h1>
+                    <h1 className='mx-auto text-review text-center text-xl font-homet font-bold tracking-[-1%] sm:text-4xl'>{bookDetail.titleen}</h1>
                     <h4 className='flex justify-center mx-auto tracking-[-1%] sm:text-xl'>
                         <button type="button" className="">
                             <a className="" href="/bookshelf">
@@ -29,11 +29,11 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                             <img className="rounded-xl object-scale-down max-h-42 sm:max-h-100" onError={handleImageError} src={bookDetail.cover} alt={`Cover of the book ${bookDetail.titleen}`} />
                         </div>
                         <div className="flex flex-col items-center gap-3 p-4 border-slate-500 border-2 rounded-4xl">
-                            <h2 className='mx-auto text-zinc-100 text-center text-lg font-homet font-bold tracking-[-1%] sm:text-3xl'>My Thoughts</h2>
+                            <h2 className='mx-auto text-review text-center text-lg font-homet font-bold tracking-[-1%] sm:text-3xl'>Introduction</h2>
                             <div className="flex flex-col gap-1 max-w-3/4">
                                 {
                                     parsedReview.map((p, index) => (
-                                        <div key={index} className="text-zinc-100 text-sm sm:text-base font-en-review">{p}</div>
+                                        <div key={index} className="text-review text-sm sm:text-base font-en-review">{p}</div>
                                     ))
                                 }
                             </div>
