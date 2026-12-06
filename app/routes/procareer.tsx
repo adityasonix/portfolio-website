@@ -10,10 +10,10 @@ export function meta({}: Route.MetaArgs) {
 
 const ProCareer = () => {
     return (
-        <main className='min-h-screen relative bg-[url(/cloud-bg.jpg)] bg-cover bg-center'>
+        <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
             <div className="relative h-screen flex flex-col justify-center items-center gap-4 py-12">
                 <div className="flex flex-col gap-2">
-                    <h1 className='mx-auto text-center text-zinc-100 text-4xl font-homet tracking-[-1%] sm:text-7xl'>Career Journey!</h1>
+                    <h1 className='mx-auto text-center text-review text-4xl font-homet tracking-[-1%] sm:text-7xl'>Career Journey!</h1>
                     <h4 className='flex justify-center mx-auto tracking-[-1%] sm:text-2xl'>
                         <button type="button" className="">
                             <a className="" href="/">
