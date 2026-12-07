@@ -17,7 +17,7 @@
   --color-parchment: #F5EFE2;
   --color-review: #231F1C;
   --color-subtitle: #4A3F36;
-  --color-bookcard: #EDE4D3;
+  --color-connect: #EDE4D3;
   --font-homet: "Newsreader", sans-serif;
   --font-sign: "Momo Signature", sans-serif;
   --font-techstack: "Roboto Mono", sans-serif;
@@ -63,7 +63,7 @@
 }
 
 .connectAnchor {
-  @apply flex flex-col justify-center rounded-full px-9 py-1.5 bg-radial from-taupe-200 to-taupe-300
+  @apply flex flex-col justify-center rounded-full px-9 py-1.5 bg-connect
 }
 
 .connectDescription {

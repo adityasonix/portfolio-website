@@ -28,7 +28,7 @@ const ProjectCard = ({ content } : projectContentPropType) => {
                 </div>
             </div>
             <div className="w-full flex justify-center items-center">
-                <img className="rounded-lg sm:w-5/6 shadow-lg" src={content.imgUrl} alt={`Preview image for ${content.title}`} />
+                <img className="rounded-lg sm:w-5/6 shadow-xl" src={content.imgUrl} alt={`Preview image for ${content.title}`} />
             </div>
         </div>
     )

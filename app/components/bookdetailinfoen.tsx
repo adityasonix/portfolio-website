@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { bookDetailFetch } from "~/utils/interfaces";
 import { handleImageError } from "~/utils/handlefallback";
 import ReviewSpoiler from "./reviewspoiler";
@@ -16,11 +17,9 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                 <div className="flex flex-col gap-5">
                     <h1 className='mx-auto text-review text-center text-xl font-homet font-bold tracking-[-1%] sm:text-4xl'>{bookDetail.titleen}</h1>
                     <h4 className='flex justify-center mx-auto tracking-[-1%] sm:text-xl'>
-                        <button type="button" className="">
-                            <a className="" href="/bookshelf">
-                                <img className="max-w-6 sm:max-w-7" src="/back.svg" alt="Go back to Gallery" />
-                            </a>
-                        </button>
+                        <Link to={`/bookshelf?lang=${bookDetail.originallang.toLowerCase()}`} aria-label="Go back to Gallery">
+                            <img className="max-w-6 sm:max-w-7" src="/back.svg" alt="Go back to Gallery" />
+                        </Link>
                     </h4>
                 </div>
                 <div className="flex overflow-auto flex-col justify-evenly items-center max-w-5/6 gap-6">
@@ -37,11 +36,11 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                                     ))
                                 }
                             </div>
-                            <div className="text-zinc-100 text-xs sm:text-sm px-2 border-1 border-orange-300 bg-zinc-900 rounded-lg">
+                            {/* <div className="text-zinc-100 text-xs sm:text-sm px-2 border-1 border-orange-300 bg-zinc-900 rounded-lg">
                                 <a href={bookDetail.amazon} target="_blank" rel="noopener noreferrer">
                                     Listen on <img className="inline w-5 font-homet pb-px" src="/audible.svg" />
                                 </a>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                     <ReviewSpoiler spoilerText={bookDetail.reviewtextspoiler} />

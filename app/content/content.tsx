@@ -60,7 +60,7 @@ export const projectContents = [
                         My sandbox for code, ideas, and projects — a place where I design, build, and break things to understand them better. 
                         Take a look around, and I hope something here sparks your curiosity.`,
             "techstack" : ["React", "TailwindCSS", "Cloudflare"],
-            "imgUrl" : "/websiteimage.png",
+            "imgUrl" : "/websiteimagenew.png",
             "footerLinks" : ["https://github.com/adityasonix/portfolio-website"]
       }
 ];
