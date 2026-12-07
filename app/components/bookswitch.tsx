@@ -2,13 +2,13 @@ import type { Dispatch, SetStateAction } from "react"
 
 interface LangSwitchProps {
     isJPChecked : boolean
-    onLangSwitch: Dispatch<SetStateAction<boolean>>
+    onLangSwitch: (checked: boolean) => void;
 }
 
 const BookSwitch = ({ isJPChecked, onLangSwitch } : LangSwitchProps) => {
 
     const handleOnChange = () => {
-        onLangSwitch(prevLangValue => !prevLangValue)
+        onLangSwitch(!isJPChecked)
     }
 
     return (

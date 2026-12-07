@@ -1,5 +1,6 @@
 import type { Route } from "./+types/postgallery";
-import { useState, useEffect } from "react";
+// import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router";
 import BookCard from "~/components/bookcard";
 import BookSwitch from "~/components/bookswitch";
 import ClickPopup from "~/components/clickpopup";
@@ -23,16 +24,35 @@ export const loader = async () => {
 const PostGallery = ({ loaderData }: Route.ComponentProps) => {
 
     const allBooks = loaderData as bookDetailType[];
-    const [isJPBooks, setIsJPBooks] = useState(true);
-    const [filterLangBooks, setfilterLangBooks] = useState<bookDetailType[]>([]);
+    // const [isJPBooks, setIsJPBooks] = useState(true);
+    // const [filterLangBooks, setfilterLangBooks] = useState<bookDetailType[]>([]);
+    // useEffect(() => {
+    //     if (isJPBooks){
+    //         setfilterLangBooks(allBooks.filter(book => book.originallang === 'JP'))
+    //     } else {
+    //         setfilterLangBooks(allBooks.filter(book => book.originallang === 'EN'))
+    //     }
+    // }, [isJPBooks])
 
-    useEffect(() => {
-        if (isJPBooks){
-            setfilterLangBooks(allBooks.filter(book => book.originallang === 'JP'))
-        } else {
-            setfilterLangBooks(allBooks.filter(book => book.originallang === 'EN'))
-        }
-    }, [isJPBooks])
+    const [searchParams, setSearchParams] = useSearchParams();
+    const isJPBooks = searchParams.get("lang") !== "en";
+
+    const handleLangSwitch = (checked : boolean) => {
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                if (checked) {
+                    next.set("lang", "jp");
+                } else {
+                    next.set("lang", "en");
+                }
+                return next;
+            },
+            { replace: true }
+        )
+    }
+
+    const filterLangBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
 
     return (
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
@@ -46,7 +66,7 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
                             </a>
                         </button>
                     </h4>
-                    <BookSwitch isJPChecked={isJPBooks} onLangSwitch={setIsJPBooks} />
+                    <BookSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitch} />
                 </div>
                 <ClickPopup />
                 <div className="overflow-auto grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-6 sm:gap-x-12 items-center px-12 sm:px-36">
