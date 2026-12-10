@@ -29,7 +29,7 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                         </div>
                         <div className="flex flex-col items-center gap-3 p-4 border-slate-500 border-2 rounded-4xl">
                             <h2 className='mx-auto text-review text-center text-lg font-homet font-bold tracking-[-1%] sm:text-3xl'>Introduction</h2>
-                            <div className="flex flex-col gap-1 max-w-3/4">
+                            <div className="flex flex-col gap-1 max-w-7/8 sm:max-w-3/4">
                                 {
                                     parsedReview.map((p, index) => (
                                         <div key={index} className="text-review text-sm sm:text-base font-en-review">{p}</div>
@@ -43,7 +43,7 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                             </div> */}
                         </div>
                     </div>
-                    <ReviewSpoiler spoilerText={bookDetail.reviewtextspoiler} />
+                    <ReviewSpoiler originalLang={bookDetail.originallang} spoilerText={bookDetail.reviewtextspoiler} />
                 </div>
             </div>
         </main>
