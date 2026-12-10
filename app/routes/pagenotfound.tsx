@@ -3,8 +3,8 @@ const PageNotFound = () => {
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
             <div className="flex flex-col gap-8 p-24">
                 <div className="flex flex-col gap-2">
-                    <h1 className='text-zinc-100 text-2xl sm:text-5xl flex items-center gap-2'><img className="max-w-9 sm:max-w-13 rounded-lg" src="/errorpage.svg" /> Oops!</h1>
-                    <h4 className="text-zinc-100 text-lg sm:text-xl">It seems the page does not exist.</h4>
+                    <h1 className='text-review text-2xl sm:text-5xl flex items-center gap-2'><img className="max-w-9 sm:max-w-13 rounded-lg" src="/errorpage.svg" /> Oops!</h1>
+                    <h4 className="text-review text-lg sm:text-xl">It seems the page does not exist.</h4>
                 </div>
                 {/* <h4 className='flex sm:text-2xl'>
                     <button type="button" className="cursor-pointer border-2 border-sky-300 rounded-lg">
