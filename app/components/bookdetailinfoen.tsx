@@ -1,10 +1,10 @@
 import { Link } from "react-router";
-import type { bookDetailFetch } from "~/utils/interfaces";
+import type { bookDetailType } from "~/utils/interfaces";
 import { handleImageError } from "~/utils/handlefallback";
 import ReviewSpoiler from "./reviewspoiler";
 
 interface bookDetailPropEN {
-    bookDetail : bookDetailFetch
+    bookDetail : bookDetailType
 }
 
 const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
@@ -43,7 +43,7 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                             </div> */}
                         </div>
                     </div>
-                    <ReviewSpoiler originalLang={bookDetail.originallang} spoilerText={bookDetail.reviewtextspoiler} />
+                    <ReviewSpoiler originalLang={bookDetail.originallang} spoilerText={bookDetail.reviewtextdetail} />
                 </div>
             </div>
         </main>

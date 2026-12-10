@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 import type { Route } from "./+types/postdetail";
-import type { bookDetailFetch } from "~/utils/interfaces";
+import type { bookDetailType } from "~/utils/interfaces";
 import BookDetailInfoEn from "~/components/bookdetailinfoen";
 
 export function meta({}: Route.MetaArgs) {
@@ -21,7 +21,7 @@ export const loader = async ({ params }: LoaderFunctionArgs) => {
 
 const PostDetail = ({ loaderData }: Route.ComponentProps) => {
     
-    const bookDetail = (loaderData as bookDetailFetch[])[0];
+    const bookDetail = (loaderData as bookDetailType[])[0];
 
     return (
         <BookDetailInfoEn bookDetail={bookDetail} />
