@@ -15,7 +15,7 @@ const ReviewSpoiler = ({ spoilerText, originalLang } : spoilerTextProp) => {
     }
 
     return (
-        <div className="bg-linear-to-br from-taupe-300/50 to-taupe-400/50 p-3 max-w-9/10 rounded-3xl overflow-hidden transition-all duration-300">
+        <div className="bg-linear-to-br from-taupe-300/50 to-taupe-400/50 p-3 max-w-15/16 sm:max-w-9/10 rounded-3xl overflow-hidden transition-all duration-300">
             <div className="flex items-start cursor-pointer" onClick={onToggle}>
                 <h2 className='mx-auto text-review text-center font-homet font-bold tracking-[-1%] sm:text-xl'>
                     {originalLang === 'EN' ? 'Review (Spoilers)' : 'Comments (No Spoilers)'}
