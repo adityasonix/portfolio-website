@@ -12,7 +12,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-const API_BASE_URL = 'https://api.adityasoni.dev';
+const API_BASE_URL = 'https://api.adityareads.com';
 
 export const loader = async () => {
     const response = await fetch(`${API_BASE_URL}/api/posts`);
