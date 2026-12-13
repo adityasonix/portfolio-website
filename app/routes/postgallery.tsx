@@ -1,10 +1,11 @@
 import type { Route } from "./+types/postgallery";
-// import { useState, useEffect } from "react";
+import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 import BookCard from "~/components/bookcard";
 import BookSwitch from "~/components/bookswitch";
 import ClickPopup from "~/components/clickpopup";
 import type { bookDetailType } from "~/utils/interfaces";
+import { compareByTitleEn } from "~/utils/reusefunctions";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -24,15 +25,11 @@ export const loader = async () => {
 const PostGallery = ({ loaderData }: Route.ComponentProps) => {
 
     const allBooks = loaderData as bookDetailType[];
-    // const [isJPBooks, setIsJPBooks] = useState(true);
-    // const [filterLangBooks, setfilterLangBooks] = useState<bookDetailType[]>([]);
-    // useEffect(() => {
-    //     if (isJPBooks){
-    //         setfilterLangBooks(allBooks.filter(book => book.originallang === 'JP'))
-    //     } else {
-    //         setfilterLangBooks(allBooks.filter(book => book.originallang === 'EN'))
-    //     }
-    // }, [isJPBooks])
+
+    const sortedBooks: bookDetailType[] = useMemo(
+        () => [...allBooks].sort(compareByTitleEn),
+        [allBooks]
+    );
 
     const [searchParams, setSearchParams] = useSearchParams();
     const isJPBooks = searchParams.get("lang") !== "en";
@@ -52,7 +49,7 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
         )
     }
 
-    const filterLangBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
+    const filterLangBooks = sortedBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
 
     return (
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>

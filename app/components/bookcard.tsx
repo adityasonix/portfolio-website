@@ -1,5 +1,5 @@
 import { handleImageError } from "~/utils/handlefallback";
-import { toBookSlug } from "~/utils/booktitleparser";
+import { toBookSlug } from "~/utils/reusefunctions";
 import type { bookDetailType } from "~/utils/interfaces";
 
 interface bookDetailProp {
