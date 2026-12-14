@@ -2,10 +2,11 @@ import type { Route } from "./+types/postgallery";
 import { useMemo } from "react";
 import { useSearchParams } from "react-router";
 import BookCard from "~/components/bookcard";
-import BookSwitch from "~/components/bookswitch";
+import BookLangSwitch from "~/components/booklangswitch";
+import BookSortSwitch from "~/components/booksortswitch";
 import ClickPopup from "~/components/clickpopup";
 import type { bookDetailType } from "~/utils/interfaces";
-import { compareByTitleEn } from "~/utils/reusefunctions";
+import { compareByTitleEn, compareByDateAdded } from "~/utils/reusefunctions";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -26,13 +27,9 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
 
     const allBooks = loaderData as bookDetailType[];
 
-    const sortedBooks: bookDetailType[] = useMemo(
-        () => [...allBooks].sort(compareByTitleEn),
-        [allBooks]
-    );
-
     const [searchParams, setSearchParams] = useSearchParams();
     const isJPBooks = searchParams.get("lang") !== "en";
+    const isSortName = searchParams.get("sort") === "a-z";
 
     const handleLangSwitch = (checked : boolean) => {
         setSearchParams(
@@ -49,7 +46,29 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
         )
     }
 
-    const filterLangBooks = sortedBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
+    const handleSortSwitch = (checked : boolean) => {
+        setSearchParams(
+            (prev) => {
+                const next = new URLSearchParams(prev);
+                if (checked) {
+                    next.set("sort", "a-z");
+                } else {
+                    next.set("sort", "date-added");
+                }
+                return next;
+            },
+            { replace: true }
+        )
+    }
+
+    const sortedBooks: bookDetailType[] = useMemo(
+        () => {
+            const filterLangBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
+            if (isSortName) { return [...filterLangBooks].sort(compareByTitleEn) };
+            return [...filterLangBooks].sort(compareByDateAdded)
+        },
+        [allBooks, isJPBooks, isSortName]
+    );
 
     return (
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
@@ -63,12 +82,13 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
                             </a>
                         </button>
                     </h4>
-                    <BookSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitch} />
+                    <BookLangSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitch} />
+                    <BookSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitch} />
                 </div>
                 <ClickPopup />
                 <div className="overflow-auto grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-6 sm:gap-x-12 items-center px-12 sm:px-36">
                     {
-                        filterLangBooks.map((bookOverview: bookDetailType) => (
+                        sortedBooks.map((bookOverview: bookDetailType) => (
                             <BookCard key={bookOverview.id} bookOverview={bookOverview} />
                         ))
                     }

@@ -15,3 +15,6 @@ export const compareByTitleEn = (a: bookDetailType, b: bookDetailType): number =
   a.titleen.trim().localeCompare(b.titleen.trim(), undefined, {
     sensitivity: "base",
 });
+
+export const compareByDateAdded = (a: bookDetailType, b: bookDetailType): number =>
+  b.dateadded.localeCompare(a.dateadded);

@@ -28,7 +28,8 @@ export interface bookDetailType {
     publisher : string,
     cover : string,
     reviewtext: string,
-    reviewtextdetail: string
+    reviewtextdetail: string,
+    dateadded: string
 }
 
 export interface projectContentType {
