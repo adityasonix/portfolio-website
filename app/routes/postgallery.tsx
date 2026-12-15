@@ -1,12 +1,13 @@
 import type { Route } from "./+types/postgallery";
 import { useMemo } from "react";
-import { useSearchParams } from "react-router";
+import { useSearchParams, Link } from "react-router";
 import BookCard from "~/components/bookcard";
 import BookLangSwitch from "~/components/booklangswitch";
 import BookSortSwitch from "~/components/booksortswitch";
 import ClickPopup from "~/components/clickpopup";
 import type { bookDetailType } from "~/utils/interfaces";
 import { compareByTitleEn, compareByDateAdded } from "~/utils/reusefunctions";
+import BackToHome from "~/components/backtohome";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -75,13 +76,7 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
             <div className="relative flex flex-col justify-center items-center gap-4 py-12">
                 <div className="flex flex-col gap-2">
                     <h1 className='mx-auto text-center text-review text-4xl font-homet tracking-[-1%] sm:text-7xl'>Shōsetsu Shelf</h1>
-                    <h4 className='flex justify-center mx-auto tracking-[-1%]'>
-                        <button type="button" className="">
-                            <a className="" href="/">
-                                <img className="max-w-8 sm:max-w-12" src="/home.svg" alt="Go to Home" />
-                            </a>
-                        </button>
-                    </h4>
+                    <BackToHome />
                     <BookLangSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitch} />
                     <BookSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitch} />
                 </div>

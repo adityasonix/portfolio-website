@@ -1,5 +1,7 @@
 import SocialButton from "~/components/socialbutton";
 import type { Route } from "./+types/letsconnect";
+import { Link } from "react-router";
+import BackToHome from "~/components/backtohome";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -13,13 +15,7 @@ const LetsConnect = () => {
             <div className="relative h-screen flex flex-col justify-center items-center gap-4 py-12">
                 <div className="flex flex-col gap-2">
                     <h1 className='mx-auto text-review text-center text-4xl font-homet tracking-[-1%] sm:text-7xl'>Let's Connect!</h1>
-                    <h4 className='flex justify-center mx-auto tracking-[-1%] sm:text-2xl'>
-                        <button type="button" className="">
-                            <a className="" href="/">
-                                <img className="max-w-8 sm:max-w-12" src="/home.svg" alt="Go to Home" />
-                            </a>
-                        </button>
-                    </h4>
+                    <BackToHome />
                 </div>
                 <div className="overflow-auto flex flex-col gap-1 sm:gap-3 items-center">
                     <SocialButton />

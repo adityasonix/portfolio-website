@@ -1,15 +1,19 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { bookDetailType } from "~/utils/interfaces";
 import { handleImageError } from "~/utils/handlefallback";
 import ReviewSpoiler from "./reviewspoiler";
 
-interface bookDetailPropEN {
-    bookDetail : bookDetailType
+interface backNavState {
+    from ?: string;
 }
 
-const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
+const BookDetailInfoEn = ({ bookDetail }: { bookDetail: bookDetailType }) => {
 
-    const parsedReview = bookDetail.reviewtext.split('\n')
+    const location = useLocation();
+    const currentState = location.state as backNavState | null;
+    const backToLink = currentState?.from ?? "/bookshelf";
+    
+    const parsedReview = bookDetail.reviewtext.split('\n');
 
     return (
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
@@ -17,7 +21,7 @@ const BookDetailInfoEn = ({ bookDetail }: bookDetailPropEN) => {
                 <div className="flex flex-col gap-5">
                     <h1 className='mx-auto text-review text-center text-xl font-homet font-bold tracking-[-1%] sm:text-4xl'>{bookDetail.titleen}</h1>
                     <h4 className='flex justify-center mx-auto tracking-[-1%] sm:text-xl'>
-                        <Link to={`/bookshelf?lang=${bookDetail.originallang.toLowerCase()}`} aria-label="Go back to Gallery">
+                        <Link to={backToLink} aria-label="Go back to Gallery">
                             <img className="max-w-6 sm:max-w-7" src="/back.svg" alt="Go back to Gallery" />
                         </Link>
                     </h4>
