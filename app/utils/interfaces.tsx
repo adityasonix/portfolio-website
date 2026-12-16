@@ -29,7 +29,8 @@ export interface bookDetailType {
     cover : string,
     reviewtext: string,
     reviewtextdetail: string,
-    dateadded: string
+    dateadded: string,
+    isfavorite: number
 }
 
 export interface projectContentType {
