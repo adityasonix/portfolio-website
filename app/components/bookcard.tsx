@@ -19,15 +19,15 @@ const BookCard = ({ bookOverview }: bookDetailProp) => {
                 <div className="flex grow flex-col justify-center items-center gap-4 sm:gap-8 p-2 sm:p-4">
                     <div className="flex flex-col   items-center gap-1">
                         <div className="text-subtitle text-tiny"> TITLE </div>
-                        <div className="text-review text-xs sm:text-sm font-bold"> {bookOverview.titleen} </div>
+                        <div className="text-review text-center text-xs sm:text-sm font-bold"> {bookOverview.titleen} </div>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <div className="text-subtitle text-tiny"> AUTHOR </div>
-                        <div className="text-review text-xs sm:text-sm"> {bookOverview.author} </div>
+                        <div className="text-review text-center text-xs sm:text-sm"> {bookOverview.author} </div>
                     </div>
                     <div className="flex flex-col items-center gap-1">
                         <div className="text-subtitle text-tiny"> GENRE </div>
-                        <div className="text-review text-xs sm:text-sm"> {bookOverview.genre} </div>
+                        <div className="text-review text-center text-xs sm:text-sm"> {bookOverview.genre} </div>
                     </div>
                 </div>
             </div>
