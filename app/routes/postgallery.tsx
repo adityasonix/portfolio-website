@@ -1,9 +1,9 @@
 import type { Route } from "./+types/postgallery";
-import { useMemo } from "react";
-import { useSearchParams, Link } from "react-router";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import BookCard from "~/components/bookcard";
 import BookLangSwitch from "~/components/booklangswitch";
-import BookSortSwitch from "~/components/booksortswitch";
+import BookSearchSortSwitch from "~/components/booksearchsortswitch";
 import ClickPopup from "~/components/clickpopup";
 import type { bookDetailType } from "~/utils/interfaces";
 import { compareByTitleEn, compareByDateAdded } from "~/utils/reusefunctions";
@@ -29,10 +29,25 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
     const allBooks = loaderData as bookDetailType[];
 
     const [searchParams, setSearchParams] = useSearchParams();
-    const isJPBooks = searchParams.get("lang") !== "en";
+    const isJPBooks = searchParams.get("lang") === "jp";
     const isSortName = searchParams.get("sort") === "a-z";
 
-    const handleLangSwitch = (checked : boolean) => {
+    const [searchQuery, setSearchQuery] = useState("");
+
+    const visibleBooks: bookDetailType[] = useMemo(() => {
+
+            const filterQuery = searchQuery.trim().toLowerCase();
+            const langBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
+            const orderedBooks = isSortName ? [...langBooks].sort(compareByTitleEn) : [...langBooks].sort(compareByDateAdded);
+
+            if (!filterQuery) return orderedBooks;
+
+            return orderedBooks.filter((book) => book.titleen.toLowerCase().includes(filterQuery));
+        },
+        [allBooks, isJPBooks, isSortName, searchQuery]
+    );
+
+    const handleLangSwitchParam = (checked : boolean) => {
         setSearchParams(
             (prev) => {
                 const next = new URLSearchParams(prev);
@@ -47,7 +62,7 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
         )
     }
 
-    const handleSortSwitch = (checked : boolean) => {
+    const handleSortSwitchParam = (checked : boolean) => {
         setSearchParams(
             (prev) => {
                 const next = new URLSearchParams(prev);
@@ -62,28 +77,19 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
         )
     }
 
-    const sortedBooks: bookDetailType[] = useMemo(
-        () => {
-            const filterLangBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
-            if (isSortName) { return [...filterLangBooks].sort(compareByTitleEn) };
-            return [...filterLangBooks].sort(compareByDateAdded)
-        },
-        [allBooks, isJPBooks, isSortName]
-    );
-
     return (
         <main className='min-h-screen relative bg-parchment bg-cover bg-center'>
             <div className="relative flex flex-col justify-center items-center gap-4 py-12">
                 <div className="flex flex-col gap-2">
                     <h1 className='mx-auto text-center text-review text-4xl font-homet tracking-[-1%] sm:text-7xl'>Shōsetsu Shelf</h1>
                     <BackToHome />
-                    <BookLangSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitch} />
-                    <BookSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitch} />
+                    <BookLangSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitchParam} />
+                    <BookSearchSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitchParam} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
                 </div>
                 <ClickPopup />
                 <div className="overflow-auto grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-6 sm:gap-x-12 items-center px-12 sm:px-36">
                     {
-                        sortedBooks.map((bookOverview: bookDetailType) => (
+                        visibleBooks.map((bookOverview: bookDetailType) => (
                             <BookCard key={bookOverview.id} bookOverview={bookOverview} />
                         ))
                     }
