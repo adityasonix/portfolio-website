@@ -1,18 +1,18 @@
 import type { Route } from "./+types/postgallery";
+import type { bookDetailType, LanguageKey } from "~/utils/interfaces";
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
+import { compareByTitleEn, compareByDateAdded } from "~/utils/reusefunctions";
 import BookCard from "~/components/bookcard";
 import BookLangSwitch from "~/components/booklangswitch";
 import BookSearchSortSwitch from "~/components/booksearchsortswitch";
 import ClickPopup from "~/components/clickpopup";
-import type { bookDetailType } from "~/utils/interfaces";
-import { compareByTitleEn, compareByDateAdded } from "~/utils/reusefunctions";
 import BackToHome from "~/components/backtohome";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Aditya | Book Gallery" },
-  ];
+export function meta({ }: Route.MetaArgs) {
+    return [
+        { title: "Aditya | Book Gallery" },
+    ];
 }
 
 const API_BASE_URL = 'https://api.adityareads.com';
@@ -24,45 +24,49 @@ export const loader = async () => {
     return data || [];
 }
 
+const VALID_LANGS: LanguageKey[] = ["jp", "en", "hi"];
+
+function isLanguageKey(value: string | null): value is LanguageKey {
+    return value !== null && VALID_LANGS.includes(value as LanguageKey);
+}
+
 const PostGallery = ({ loaderData }: Route.ComponentProps) => {
 
     const allBooks = loaderData as bookDetailType[];
 
     const [searchParams, setSearchParams] = useSearchParams();
-    const isJPBooks = searchParams.get("lang") === "jp";
+    const paramLangValue = searchParams.get("lang");
+    const selectedLang: LanguageKey = isLanguageKey(paramLangValue) ? paramLangValue : "jp";
+
     const isSortName = searchParams.get("sort") === "a-z";
 
     const [searchQuery, setSearchQuery] = useState("");
 
     const visibleBooks: bookDetailType[] = useMemo(() => {
 
-            const filterQuery = searchQuery.trim().toLowerCase();
-            const langBooks = allBooks.filter(book => book.originallang === (isJPBooks ? "JP" : "EN"));
-            const orderedBooks = isSortName ? [...langBooks].sort(compareByTitleEn) : [...langBooks].sort(compareByDateAdded);
+        const filterQuery = searchQuery.trim().toLowerCase();
+        const langBooks = allBooks.filter(book => book.originallang.toLowerCase() === selectedLang);
+        const orderedBooks = isSortName ? [...langBooks].sort(compareByTitleEn) : [...langBooks].sort(compareByDateAdded);
 
-            if (!filterQuery) return orderedBooks;
+        if (!filterQuery) return orderedBooks;
 
-            return orderedBooks.filter((book) => book.titleen.toLowerCase().includes(filterQuery));
-        },
-        [allBooks, isJPBooks, isSortName, searchQuery]
+        return orderedBooks.filter((book) => book.titleen.toLowerCase().includes(filterQuery));
+    },
+        [allBooks, selectedLang, isSortName, searchQuery]
     );
 
-    const handleLangSwitchParam = (checked : boolean) => {
+    const handleLangSwitchParam = (nextLang: LanguageKey) => {
         setSearchParams(
             (prev) => {
                 const next = new URLSearchParams(prev);
-                if (checked) {
-                    next.set("lang", "jp");
-                } else {
-                    next.set("lang", "en");
-                }
+                next.set("lang", nextLang);
                 return next;
             },
             { replace: true }
         )
     }
 
-    const handleSortSwitchParam = (checked : boolean) => {
+    const handleSortSwitchParam = (checked: boolean) => {
         setSearchParams(
             (prev) => {
                 const next = new URLSearchParams(prev);
@@ -83,7 +87,7 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
                 <div className="flex flex-col gap-2">
                     <h1 className='mx-auto text-center text-review text-4xl font-homet tracking-[-1%] sm:text-7xl'>Shōsetsu Shelf</h1>
                     <BackToHome />
-                    <BookLangSwitch isJPChecked={isJPBooks} onLangSwitch={handleLangSwitchParam} />
+                    <BookLangSwitch selectedLang={selectedLang} onLangSwitch={handleLangSwitchParam} />
                     <BookSearchSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitchParam} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
                 </div>
                 <ClickPopup />

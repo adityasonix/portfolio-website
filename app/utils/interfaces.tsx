@@ -33,6 +33,13 @@ export interface bookDetailType {
     isfavorite: number
 }
 
+export type LanguageKey = "jp" | "en" | "hi";
+
+export interface LangOption {
+  key: LanguageKey;
+  label: string;
+}
+
 export interface projectContentType {
     id : string,
     title : string,

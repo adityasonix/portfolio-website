@@ -1,24 +1,56 @@
+import type { LanguageKey, LangOption } from "~/utils/interfaces";
+
+const readLangOptions: LangOption[] = [
+    { key: "jp", label: "和書紹介" },
+    { key: "en", label: "Read in EN" },
+    { key: "hi", label: "हिंदी साहित्य" },
+];
+
 interface LangSwitchProps {
-    isJPChecked : boolean
-    onLangSwitch: (checked: boolean) => void;
+    selectedLang: LanguageKey
+    onLangSwitch: (lang: LanguageKey) => void;
 }
 
-const BookLangSwitch = ({ isJPChecked, onLangSwitch } : LangSwitchProps) => {
+const BookLangSwitch = ({ selectedLang, onLangSwitch }: LangSwitchProps) => {
 
-    const handleOnChange = () => {
-        onLangSwitch(!isJPChecked)
-    }
+    const activeIndex = Math.max(
+        0,
+        readLangOptions.findIndex((opt) => opt.key === selectedLang)
+    );
 
     return (
-        <div className='flex justify-center mt-1'>
-            <label className="w-3/4 sm:w-1/2 relative cursor-pointer">
-                <input type="checkbox" checked={!isJPChecked} onChange={handleOnChange} className="sr-only peer"/>
-                <div className="flex items-center justify-between pl-5 sm:pl-8 pr-4 sm:pr-8 w-full h-9 bg-stone-500 peer-checked:bg-stone-600 rounded-full transition-all duration-300 relative text-white font-semibold">
-                    <span className="text-xs sm:text-base z-10">和書感想文</span>
-                    <span className="text-xs sm:text-base z-10">Read in EN</span>
-                </div>
-                <div className="absolute left-1 top-1 z-0 w-1/2 h-7 border-x-3 border-white rounded-full peer-checked:translate-x-14/15 transition-transform duration-300"></div>
-            </label>
+        <div className="flex justify-center mt-1 px-2">
+            <div
+                role="tablist"
+                aria-label="Language filter"
+                className="relative grid grid-cols-3 items-center w-full max-w-xl h-10 p-1 bg-stone-500 rounded-full text-white font-semibold select-none"
+            >
+                <span
+                    aria-hidden="true"
+                    style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                    className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full 
+                                border-x-2 border-white bg-stone-600/80
+                                transition-transform duration-300 ease-out"
+                />
+
+                {readLangOptions.map((opt) => {
+                    const isActive = opt.key === selectedLang;
+                    return (
+                        <button
+                            key={opt.key} type="button" role="tab" aria-selected={isActive}
+                            onClick={() => onLangSwitch(opt.key)}
+                            className={`
+                            relative z-10 h-full px-2 rounded-full
+                            text-xs sm:text-sm md:text-base leading-none
+                            truncate transition-colors duration-200 cursor-pointer
+                            ${isActive ? "text-white" : "text-stone-100/85 hover:text-white"}
+                        `}
+                        >
+                            {opt.label}
+                        </button>
+                    );
+                })}
+            </div>
         </div>
     )
 }
