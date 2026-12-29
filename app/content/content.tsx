@@ -9,17 +9,17 @@ export const routeOptions = [
 export const aboutText = [
       {
             "id" : "pro",
-            "textCon" : `I’m a Software Engineer from India with a zeal for software development and problem-solving. 
+            "textCon" : `I am a Software Engineer from India with a zeal for software development and problem-solving. 
                         I thrive on learning new technologies, tackling complex challenges, and continuously improving my skills to create high-quality, impactful solutions.`
       },
       {
             "id" : "sport",
             "textCon" : `Sports have always been a big part of my life — especially tennis, badminton, and table tennis. 
-                        I love the energy, focus, and occasional friendly rivalry that come with every game. 
-                        It’s my favorite way to recharge — at times, even a pleasant walk does wonders.`
+                        I love the energy, focus, and friendly rivalry that come with every game. 
+                        It’s my favorite way to recharge — though at times, even a pleasant walk does wonders.`
       },
       {
-            "id" : "passion",
+            "id" : "langlearn",
             "textCon" : `I have a strong passion for language learning and have been studying Japanese independently for around five years, 
                         driven by love and appreciation for Japanese culture and literature. 
                         I’ve achieved JLPT N2 certification, which signifies an advanced level of proficiency in Japanese — the ability to comprehend complex written and spoken materials. 
@@ -27,8 +27,14 @@ export const aboutText = [
                         I might even pick up another language that sparks my interest in the near future.`
       },
       {
+            "id" : "readhobby",
+            "textCon" : `More recently, I've found a growing love for reading literature from around the world. 
+                        The journey of tracing stories of people’s lives across eras and cultures is enlightening — a 
+                        cozy and comfortable refuge where I can step into a world yet untrodden.`
+      },
+      {
             "id" : "foot",
-            "textCon" : `I’m always excited to meet people who share similar interests — and even more so, those who can introduce me to new ideas, perspectives, and experiences.`
+            "textCon" : `I am always excited to meet people who share similar interests — and even more so those who can introduce me to new ideas, perspectives, and experiences.`
       }
 ];
 

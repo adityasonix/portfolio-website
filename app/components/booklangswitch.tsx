@@ -29,7 +29,7 @@ const BookLangSwitch = ({ selectedLang, onLangSwitch }: LangSwitchProps) => {
                     aria-hidden="true"
                     style={{ transform: `translateX(${activeIndex * 100}%)` }}
                     className="pointer-events-none absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full 
-                                border-x-2 border-white bg-stone-600/80
+                                border-x-2 border-white bg-stone-700/80
                                 transition-transform duration-300 ease-out"
                 />
 
