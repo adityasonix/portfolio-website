@@ -17,20 +17,20 @@ const BookDetailInfoEn = ({ bookDetail }: { bookDetail: bookDetailType }) => {
 
     return (
         <main className="min-h-screen relative bg-parchment bg-cover bg-center text-review">
-            <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-10 sm:px-8 sm:py-14">
-                <header className="relative flex w-full items-center justify-center">
+            <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 sm:gap-7 px-4 py-10 sm:px-8 sm:py-14">
+                <header className="flex w-full max-w-3xl flex-col items-center gap-2 text-center">
+                    <h1 className="font-homet text-2xl font-bold tracking-tight sm:text-4xl">
+                        {bookDetail.titleen}
+                    </h1>
+
                     <Link
                         to={backToLink}
                         aria-label="Go back to Gallery"
-                        className="absolute left-0 inline-flex items-center gap-2 rounded-full p-2 transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
+                        className="inline-flex items-center gap-2 rounded-full p-2 sm:px-3 sm:py-1.5 text-sm font-medium transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-600"
                     >
-                        <img className="h-5 w-5 sm:h-6 sm:w-6" src="/back.svg" alt="" />
-                        <span className="hidden text-sm font-medium sm:inline">Gallery</span>
+                        <img className="h-6 w-6" src="/back.svg" alt="" />
+                        <span className="hidden sm:inline">Bookshelf</span>
                     </Link>
-
-                    <h1 className="max-w-3xl px-10 text-center font-homet text-2xl font-bold tracking-tight sm:text-4xl">
-                        {bookDetail.titleen}
-                    </h1>
                 </header>
                 <section className="flex w-full flex-col items-center gap-8 lg:flex-row lg:items-start lg:justify-center">
                     <div className="flex w-full shrink-0 justify-center lg:sticky lg:top-8 lg:w-72">
@@ -42,7 +42,7 @@ const BookDetailInfoEn = ({ bookDetail }: { bookDetail: bookDetailType }) => {
                         />
                     </div>
 
-                    <article className="w-full max-w-prose rounded-3xl border border-slate-500/30 bg-white/40 p-6 backdrop-blur-[2px] sm:p-8">
+                    <article className="w-full max-w-prose rounded-3xl border border-slate-500/30 bg-white/40 p-5 backdrop-blur-[2px] sm:p-7">
                         <h2 className="mb-4 text-center font-homet text-xl font-bold tracking-tight sm:text-2xl">
                             Introduction
                         </h2>

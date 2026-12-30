@@ -91,13 +91,17 @@ const PostGallery = ({ loaderData }: Route.ComponentProps) => {
                     <BookSearchSortSwitch sortByName={isSortName} onSortSwitch={handleSortSwitchParam} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
                 </div>
                 <ClickPopup />
-                <div className="overflow-auto grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-6 sm:gap-x-12 items-center px-12 sm:px-36">
-                    {
-                        visibleBooks.map((bookOverview: bookDetailType) => (
+                {visibleBooks.length > 0 ? (
+                    <div className="overflow-auto grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-6 sm:gap-x-12 items-center px-12 sm:px-36">
+                        {visibleBooks.map((bookOverview: bookDetailType) => (
                             <BookCard key={bookOverview.id} bookOverview={bookOverview} />
-                        ))
-                    }
-                </div>
+                        ))}
+                    </div>
+                ) : (
+                    <p className="py-12 px-6 text-center font-en-review text-review/80 text-base sm:text-lg">
+                        Nothing to see here yet!
+                    </p>
+                )}
             </div>
         </main>
     )
